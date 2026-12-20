@@ -59,7 +59,7 @@ The primary target users of ExpenZo are **students** who want a simple way to ma
 
 ### 📊 Analytics & Reports
 
-* Income vs. expenses.
+* Income vs expenses.
 * Category-wise spending.
 * Monthly spending information.
 * Spending trends and visual reports.
