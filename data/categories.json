@@ -1,0 +1,20 @@
+{
+  "income": [
+    { "name": "Salary", "color": "#16a34a", "bg": "#dcfce7", "icon": "briefcase" },
+    { "name": "Freelance", "color": "#059669", "bg": "#d1fae5", "icon": "laptop" },
+    { "name": "Scholarship", "color": "#0284c7", "bg": "#e0f2fe", "icon": "graduation" },
+    { "name": "Pocket Money", "color": "#0d9488", "bg": "#ccfbf1", "icon": "wallet" },
+    { "name": "Investment", "color": "#2563eb", "bg": "#dbeafe", "icon": "trend" },
+    { "name": "Other Income", "color": "#15803d", "bg": "#dcfce7", "icon": "plus-circle" }
+  ],
+  "expense": [
+    { "name": "Food", "color": "#3b82f6", "bg": "#fef3c7", "icon": "cart" },
+    { "name": "Transport", "color": "#ef4444", "bg": "#fee2e2", "icon": "bus" },
+    { "name": "Education", "color": "#f59e0b", "bg": "#fef3c7", "icon": "book" },
+    { "name": "Bills", "color": "#f97316", "bg": "#ffedd5", "icon": "receipt" },
+    { "name": "Entertainment", "color": "#a855f7", "bg": "#f3e8ff", "icon": "gamepad" },
+    { "name": "Shopping", "color": "#ec4899", "bg": "#fce7f3", "icon": "bag" },
+    { "name": "Health", "color": "#14b8a6", "bg": "#ccfbf1", "icon": "heart" },
+    { "name": "Others", "color": "#64748b", "bg": "#e2e8f0", "icon": "tag" }
+  ]
+}

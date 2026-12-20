@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transactions — ExpenZo</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/transactions.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Dark Navy Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <a href="dashboard.html" class="sidebar-brand">
+                <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" fill="#17385c"/>
+                    <path d="M20 3L35 11.5L20 20L5 11.5L20 3Z" fill="#2f80ed"/>
+                    <path d="M20 20L35 11.5V28.5L20 37V20Z" fill="#10b981"/>
+                    <path d="M13 18.5L18 23.5L28 13.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="brand-wordmark">Expen<span>Zo</span></div>
+            </a>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="dashboard.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3L3 10.5V21h6v-6h6v6h6V10.5L12 3z"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="transactions.html" class="nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="8" y1="6" x2="21" y2="6"/>
+                        <line x1="8" y1="12" x2="21" y2="12"/>
+                        <line x1="8" y1="18" x2="21" y2="18"/>
+                        <circle cx="4" cy="6" r="1.2" fill="currentColor"/>
+                        <circle cx="4" cy="12" r="1.2" fill="currentColor"/>
+                        <circle cx="4" cy="18" r="1.2" fill="currentColor"/>
+                    </svg>
+                    <span>Transactions</span>
+                </a>
+                <a href="analytics.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="12" width="4" height="8" rx="1"/>
+                        <rect x="10" y="7" width="4" height="13" rx="1"/>
+                        <rect x="17" y="4" width="4" height="16" rx="1"/>
+                    </svg>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-link logout-link" data-action="logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+        <!-- Main Area -->
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="topbar-right">
+                    <span id="current-date" class="topbar-date"></span>
+                    <div class="user-profile-wrapper">
+                        <button type="button" id="user-profile-btn" class="user-profile-btn" aria-haspopup="true">
+                            <span id="header-user-avatar" class="user-avatar">R</span>
+                            <span id="header-user-name" class="user-name">Rana Tarafdar</span>
+                            <svg class="user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div id="user-profile-menu" class="user-profile-menu">
+                            <div id="menu-user-email" class="menu-user-email">rana@expenzo.app</div>
+                            <a href="dashboard.html" class="menu-item">Dashboard</a>
+                            <a href="analytics.html" class="menu-item">View Reports</a>
+                            <button type="button" class="menu-item danger" data-action="logout">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Transactions</h1>
+                        <p class="page-subtitle">Add, manage and keep track of all your income and expenses.</p>
+                    </div>
+                    <div class="breadcrumb"><a href="dashboard.html">Home</a> &nbsp;/&nbsp; Transactions</div>
+                </div>
+
+                <!-- Top Section: Form + Quick Tips -->
+                <section class="tx-top-grid">
+                    <div class="card">
+                        <h2 id="form-heading" class="card-title" style="margin-bottom: 16px;">Add New Transaction</h2>
+                        <form id="transaction-form" novalidate>
+                            <div class="tx-form-row-top">
+                                <div>
+                                    <label for="tx-type" class="form-label">Type</label>
+                                    <select id="tx-type" class="form-control">
+                                        <option value="expense">Expense</option>
+                                        <option value="income">Income</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="tx-amount" class="form-label">Amount (&#8377;)</label>
+                                    <input
+                                        type="number"
+                                        id="tx-amount"
+                                        class="form-control"
+                                        placeholder="Enter amount"
+                                        min="0.01"
+                                        step="any"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label for="tx-category" class="form-label">Category</label>
+                                    <select id="tx-category" class="form-control"></select>
+                                </div>
+                            </div>
+
+                            <div class="tx-form-row-bottom">
+                                <div>
+                                    <label for="tx-date" class="form-label">Date</label>
+                                    <input type="date" id="tx-date" class="form-control" required />
+                                </div>
+                                <div>
+                                    <label for="tx-description" class="form-label">Description</label>
+                                    <input
+                                        type="text"
+                                        id="tx-description"
+                                        class="form-control"
+                                        placeholder="Enter description (optional)"
+                                    />
+                                </div>
+                            </div>
+
+                            <div id="tx-form-actions" class="tx-form-actions">
+                                <button type="submit" id="tx-submit-btn" class="btn btn-primary">Add Transaction</button>
+                                <button type="button" id="tx-cancel-edit" class="btn btn-outline">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="tips-header">
+                            <div class="tips-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 18h6"/>
+                                    <path d="M10 22h4"/>
+                                    <path d="M12 2a7 7 0 0 0-4 12.74V16h8v-1.26A7 7 0 0 0 12 2z"/>
+                                </svg>
+                            </div>
+                            <h2 class="card-title">Quick Tips</h2>
+                        </div>
+                        <ul class="tips-list">
+                            <li>Add your income and expenses regularly</li>
+                            <li>Use categories to organize better</li>
+                            <li>You can edit or delete any transaction</li>
+                            <li>Use search and filters to find transactions quickly</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Bottom Section: Filters + Transaction Table -->
+                <section class="card">
+                    <div class="tx-filter-bar">
+                        <div class="search-wrap">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="filter-search" class="form-control" placeholder="Search transactions..." />
+                        </div>
+
+                        <select id="filter-type" class="form-control" aria-label="Filter by type">
+                            <option value="all">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+
+                        <select id="filter-category" class="form-control" aria-label="Filter by category">
+                            <option value="all">All Categories</option>
+                        </select>
+
+                        <div class="date-range-group" aria-label="Filter by date range">
+                            <input type="date" id="filter-date-from" class="date-range-input" aria-label="From date" />
+                            <span class="date-range-sep">-</span>
+                            <input type="date" id="filter-date-to" class="date-range-input" aria-label="To date" />
+                        </div>
+
+                        <button type="button" id="filter-reset-btn" class="btn btn-outline">Reset</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Amount (&#8377;)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div id="table-summary" class="table-summary">Showing 0 transactions</div>
+                        <div id="pagination-controls" class="pagination"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/calculations.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/transactions.js"></script>
+</body>
+</html>

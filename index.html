@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExpenZo — Personal Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .home-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f3f7fe 0%, #e7f0fd 100%);
+        }
+
+        .home-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 36px;
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .home-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .home-brand span {
+            color: var(--primary);
+        }
+
+        .home-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .home-hero {
+            flex: 1;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 64px 24px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-size: 2.7rem;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-text {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-preview-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-soft);
+        }
+
+        .preview-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .preview-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .preview-row.inc {
+            background: var(--income-soft);
+            color: var(--income);
+        }
+
+        .preview-row.exp {
+            background: var(--expense-soft);
+            color: var(--expense);
+        }
+
+        .preview-row.bal {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        @media (max-width: 820px) {
+            .home-nav {
+                padding: 14px 18px;
+            }
+            .home-hero {
+                grid-template-columns: 1fr;
+                padding: 40px 18px;
+                text-align: center;
+            }
+            .hero-text {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-title {
+                font-size: 2.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="home-shell">
+        <header class="home-nav">
+            <a href="index.html" class="home-brand">
+                <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" fill="#0f2942"/>
+                    <path d="M20 3L35 11.5L20 20L5 11.5L20 3Z" fill="#1d6bf3"/>
+                    <path d="M20 20L35 11.5V28.5L20 37V20Z" fill="#10b981"/>
+                    <path d="M13 18.5L18 23.5L28 13.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Expen<span>Zo</span></span>
+            </a>
+            <div class="home-nav-actions">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </header>
+
+        <main class="home-hero">
+            <div>
+                <div class="hero-badge">Track &bull; Manage &bull; Grow</div>
+                <h1 class="hero-title">Smart Personal <span>Expense Tracking</span> Made Simple</h1>
+                <p class="hero-text">
+                    Keep track of your income, manage daily expenses, and understand your spending patterns with clean charts — right in your browser.
+                </p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn btn-primary" id="home-primary-cta">Get Started &rarr;</a>
+                    <a href="signup.html" class="btn btn-outline">Create Free Account</a>
+                </div>
+            </div>
+
+            <div class="hero-preview-card" aria-label="Sample overview preview">
+                <div class="preview-row inc">
+                    <span>Total Income</span>
+                    <span>&#8377; 18,000</span>
+                </div>
+                <div class="preview-row exp">
+                    <span>Total Expenses</span>
+                    <span>&#8377; 5,550</span>
+                </div>
+                <div class="preview-row bal">
+                    <span>Current Balance</span>
+                    <span>&#8377; 12,450</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script>
+        // If user is already logged in, update CTA to jump straight to Dashboard
+        if (getCurrentUser()) {
+            const cta = document.getElementById("home-primary-cta");
+            if (cta) {
+                cta.href = "dashboard.html";
+                cta.textContent = "Go to Dashboard →";
+            }
+        }
+    </script>
+</body>
+</html>
